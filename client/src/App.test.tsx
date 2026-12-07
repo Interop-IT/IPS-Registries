@@ -24,4 +24,11 @@ describe("registry routes", () => {
     expect(await screen.findByRole("heading", { name: "Vendor Registry" })).toBeTruthy();
     expect(window.location.pathname).toBe("/vendors");
   });
+
+  it("shows the shared footer on unknown routes", () => {
+    window.history.replaceState(null, "", "/unknown");
+    render(<App />);
+    expect(screen.getByRole("heading", { name: "404 Page Not Found" })).toBeTruthy();
+    expect(screen.getByText(/The IPS Implementation Registry contains self-reported information/).closest("footer")).toBeTruthy();
+  });
 });
