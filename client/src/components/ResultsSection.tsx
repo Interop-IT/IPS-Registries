@@ -66,7 +66,9 @@ export function ResultsSection({ results }: ResultsSectionProps) {
           </div>
 
           {viewMode === "table" ? (
-            <ResultsTable results={results} />
+            <div className="2xl:w-[calc(100%+min(4rem,max(0px,100vw-1536px)))]">
+              <ResultsTable results={results} />
+            </div>
           ) : (
             <ResultsCards results={results} groupByCompany={groupByCompany} />
           )}

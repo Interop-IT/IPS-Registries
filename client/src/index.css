@@ -432,6 +432,18 @@
   animation: card-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Local covers hide the fixed edge shadows at the ends of the scroll range. */
+.table-scroll-shadow {
+  background:
+    linear-gradient(to right, hsl(var(--background)) 30%, hsl(var(--background) / 0)) left,
+    linear-gradient(to left, hsl(var(--background)) 30%, hsl(var(--background) / 0)) right,
+    linear-gradient(to right, hsl(var(--foreground) / 0.3), transparent) left,
+    linear-gradient(to left, hsl(var(--foreground) / 0.3), transparent) right;
+  background-repeat: no-repeat;
+  background-size: 40px 100%, 40px 100%, 20px 100%, 20px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
 /* Subtle zebra striping + soft on-brand hover for the registry table */
 .zebra-table thead tr {
   background-color: hsl(var(--muted) / 0.6);
