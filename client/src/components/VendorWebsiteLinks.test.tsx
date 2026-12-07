@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import type { VendorResult } from "@shared/schema";
 import { ResultsCards } from "./ResultsCards";
 import { ResultsTable } from "./ResultsTable";
@@ -23,6 +23,17 @@ const views = [
   },
   { name: "table", Component: ResultsTable, expectedLinks: 1 },
 ];
+
+describe.each([false, true])("card primary link display (grouped: %s)", (groupByCompany) => {
+  it("uses a short link label while retaining the website destination", () => {
+    const website = "https://example.com/a-long-path";
+    render(<ResultsCards results={[{ ...vendor, website }]} groupByCompany={groupByCompany} />);
+    const card = screen.getByTestId("card-result-0");
+    const link = within(card).getByRole("link", { name: "Link" });
+    expect(link.getAttribute("href")).toBe(website);
+    expect(card.textContent).not.toContain(website);
+  });
+});
 
 describe.each(views)("$name vendor website safety", ({ Component, expectedLinks }) => {
   it.each([

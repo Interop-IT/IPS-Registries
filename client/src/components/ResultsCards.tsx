@@ -44,8 +44,8 @@ function VendorCard({ result, index, grouped }: { result: VendorResult; index: n
           <div className="flex items-start gap-2 text-sm">
             <Globe className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
             <span className="shrink-0 text-muted-foreground">Primary Link:</span>
-            <VendorWebsiteLink href={result.website} className="min-w-0 break-all text-primary hover:underline">
-              {result.website}
+            <VendorWebsiteLink href={result.website} fallback={result.website} className="text-primary hover:underline">
+              Link
             </VendorWebsiteLink>
           </div>
         )}
