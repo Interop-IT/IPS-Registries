@@ -3,6 +3,7 @@ import { ResultsTable } from "./ResultsTable";
 import { ResultsCards } from "./ResultsCards";
 import { ViewModeToggle } from "./ViewModeToggle";
 import { useState } from "react";
+import { isMobileViewport } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
 import { Users } from "lucide-react";
 
@@ -17,33 +18,34 @@ interface ResultsSectionProps {
  * @param results - The vendor results to display.
  */
 export function ResultsSection({ results }: ResultsSectionProps) {
-  const [viewMode, setViewMode] = useState<"table" | "cards">("table");
+  const [viewMode, setViewMode] = useState<"table" | "cards">(
+    () => isMobileViewport() ? "cards" : "table",
+  );
   const [groupByCompany, setGroupByCompany] = useState(false);
 
   return (
     <section className="py-6 md:py-8">
       <div className="container px-4 md:px-6">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:mb-6">
+        <div className="mx-auto max-w-[96rem] pl-[max(0px,calc((100%-80rem)/2))]">
+          <div className="mb-4 flex max-w-7xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:mb-6">
             <div>
               <h3 className="text-lg font-semibold md:text-xl">
-                Results
+                Vendors
               </h3>
               <p className="text-sm text-muted-foreground" data-testid="text-results-count">
-                Showing {results.length} {results.length === 1 ? 'result' : 'results'}
+                Showing {results.length} {results.length === 1 ? 'entry' : 'entries'}
               </p>
             </div>
             
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+            <div className="mb-4 flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
               <ViewModeToggle
                 viewMode={viewMode}
                 onChange={setViewMode}
-                tableLabel="Table"
-                cardsLabel="Cards"
-                labelClassName="sm:hidden"
-                activeVariant="secondary"
-                containerClassName="flex gap-1 rounded-lg border p-1"
-                buttonClassName="flex-1 gap-2 min-h-[44px] sm:flex-none sm:min-h-0"
+                tableLabel="List View"
+                cardsLabel="Item View"
+                activeVariant="default"
+                containerClassName="flex gap-1 rounded-md border p-1"
+                buttonClassName="flex-1 gap-1.5 min-h-[44px] sm:flex-none sm:min-h-0"
                 groupingControl={
                   viewMode === "cards" ? (
                     <Button
@@ -64,7 +66,9 @@ export function ResultsSection({ results }: ResultsSectionProps) {
           </div>
 
           {viewMode === "table" ? (
-            <ResultsTable results={results} />
+            <div className="2xl:w-[calc(100%+min(4rem,max(0px,100vw-1536px)))]">
+              <ResultsTable results={results} />
+            </div>
           ) : (
             <ResultsCards results={results} groupByCompany={groupByCompany} />
           )}

@@ -59,6 +59,13 @@ describe("registry branding", () => {
     }
   });
 
+  it("shows the implementation registry disclaimer in the footer", () => {
+    render(<Footer />);
+    expect(screen.getByText(
+      "The IPS Implementation Registry contains self-reported information from contributing organizations. Entries are not formally validated or ratified by the IPS Coordinating Committee (IPSCC), and inclusion does not indicate conformance assessment, certification, or endorsement of the implementation by the IPSCC.",
+    ).closest("footer")).toBeTruthy();
+  });
+
   it("uses the IPS homepage logo and same-tab desktop and mobile return links", () => {
     render(<Header />);
     expect(screen.getByTestId("link-logo").getAttribute("href"))
@@ -69,5 +76,17 @@ describe("registry branding", () => {
     const mobile = screen.getByTestId("mobile-link-ips-return");
     expect(mobile.getAttribute("href")).toBe(desktop.getAttribute("href"));
     expect(mobile.getAttribute("target")).toBeNull();
+  });
+
+  it("links to the vendor registry from desktop and mobile navigation", () => {
+    render(<Header />);
+    const desktop = screen.getByTestId("link-results");
+    expect(desktop.tagName).toBe("A");
+    expect(desktop.getAttribute("href")).toBe("/vendors");
+
+    fireEvent.click(screen.getByTestId("button-mobile-menu"));
+    const mobile = screen.getByTestId("mobile-link-results");
+    expect(mobile.tagName).toBe("A");
+    expect(mobile.getAttribute("href")).toBe("/vendors");
   });
 });

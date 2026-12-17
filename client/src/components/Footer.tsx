@@ -57,7 +57,14 @@ export function Footer() {
               </p>
             </div>
           </div>
-          
+
+          <div className="mt-8 border-t pt-6">
+            <h4 className="mb-3 font-semibold">Disclaimer</h4>
+            <p className="text-sm text-muted-foreground">
+              The IPS Implementation Registry contains self-reported information from contributing organizations. Entries are not formally validated or ratified by the IPS Coordinating Committee (IPSCC), and inclusion does not indicate conformance assessment, certification, or endorsement of the implementation by the IPSCC.
+            </p>
+          </div>
+
           <div className="mt-8 flex flex-col items-center gap-3 border-t pt-6 text-center text-sm text-muted-foreground">
             <a
               href="https://www.interop.it/"

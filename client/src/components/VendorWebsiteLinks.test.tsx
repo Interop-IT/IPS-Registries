@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import type { VendorResult } from "@shared/schema";
 import { ResultsCards } from "./ResultsCards";
 import { ResultsTable } from "./ResultsTable";
@@ -23,6 +23,17 @@ const views = [
   },
   { name: "table", Component: ResultsTable, expectedLinks: 1 },
 ];
+
+describe.each([false, true])("card primary link display (grouped: %s)", (groupByCompany) => {
+  it("uses a short link label while retaining the website destination", () => {
+    const website = "https://example.com/a-long-path";
+    render(<ResultsCards results={[{ ...vendor, website }]} groupByCompany={groupByCompany} />);
+    const card = screen.getByTestId("card-result-0");
+    const link = within(card).getByRole("link", { name: "Link" });
+    expect(link.getAttribute("href")).toBe(website);
+    expect(card.textContent).not.toContain(website);
+  });
+});
 
 describe.each(views)("$name vendor website safety", ({ Component, expectedLinks }) => {
   it.each([
@@ -50,11 +61,24 @@ describe.each(views)("$name vendor website safety", ({ Component, expectedLinks 
     expect(container.querySelectorAll("a")).toHaveLength(0);
     expect(container.textContent).toContain(vendor.company);
     if (website) {
-      // Card views preserve the existing abbreviated website text.
+      // Card views retain the website text even when it is not a safe link.
       if (expectedLinks === 2) {
         expect(container.textContent).toContain(website.substring(0, 25));
       }
     }
+  });
+
+  describe("table primary link display", () => {
+    it("uses a short link label without hiding non-URL sheet text", () => {
+      const { container } = render(<ResultsTable results={[
+        { ...vendor, website: "https://example.com/a-long-path" },
+        { ...vendor, company: "Another Vendor", website: "Website coming soon" },
+      ]} />);
+      const link = container.querySelector("a");
+      expect(link?.textContent).toBe("Link");
+      expect(link?.getAttribute("href")).toBe("https://example.com/a-long-path");
+      expect(container.textContent).toContain("Website coming soon");
+    });
   });
 
   it.each([
